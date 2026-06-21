@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <!-- Bronze ring (shared with CooldownCall for brand consistency) -->
+    <linearGradient id="bronze" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%"   stop-color="#5e3f1a"/>
+      <stop offset="20%"  stop-color="#a37428"/>
+      <stop offset="42%"  stop-color="#f4d27a"/>
+      <stop offset="55%"  stop-color="#fff1b8"/>
+      <stop offset="68%"  stop-color="#d8a64a"/>
+      <stop offset="100%" stop-color="#3a2510"/>
+    </linearGradient>
+
+    <radialGradient id="rivet" cx="35%" cy="30%" r="80%">
+      <stop offset="0%" stop-color="#fff1b8"/>
+      <stop offset="50%" stop-color="#a37428"/>
+      <stop offset="100%" stop-color="#1c1206"/>
+    </radialGradient>
+
+    <!-- Inner disc: dark-mode charcoal -->
+    <radialGradient id="discBg" cx="50%" cy="40%" r="80%">
+      <stop offset="0%" stop-color="#34343a"/>
+      <stop offset="60%" stop-color="#23232a"/>
+      <stop offset="100%" stop-color="#15151b"/>
+    </radialGradient>
+
+    <radialGradient id="glowBg" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8fc0ff" stop-opacity="0.45"/>
+      <stop offset="65%" stop-color="#2a5aa0" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Iris: arcane blue scrying glow -->
+    <radialGradient id="iris" cx="50%" cy="45%" r="60%">
+      <stop offset="0%"  stop-color="#eaf3ff"/>
+      <stop offset="30%" stop-color="#7fb0ff"/>
+      <stop offset="70%" stop-color="#2a5aa0"/>
+      <stop offset="100%" stop-color="#11233f"/>
+    </radialGradient>
+
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.6" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Bronze outer ring -->
+  <circle cx="128" cy="128" r="124" fill="url(#bronze)"/>
+  <circle cx="128" cy="128" r="124" fill="none" stroke="#1c1206" stroke-width="2"/>
+  <circle cx="128" cy="128" r="110" fill="none" stroke="#1c1206" stroke-width="2"/>
+  <circle cx="128" cy="128" r="110" fill="none" stroke="#fff1b8" stroke-width="0.8" opacity="0.45"/>
+
+  <!-- Compass rivets -->
+  <circle cx="128" cy="14"  r="6" fill="url(#rivet)" stroke="#1c1206" stroke-width="1"/>
+  <circle cx="242" cy="128" r="6" fill="url(#rivet)" stroke="#1c1206" stroke-width="1"/>
+  <circle cx="128" cy="242" r="6" fill="url(#rivet)" stroke="#1c1206" stroke-width="1"/>
+  <circle cx="14"  cy="128" r="6" fill="url(#rivet)" stroke="#1c1206" stroke-width="1"/>
+
+  <!-- Inner disc -->
+  <circle cx="128" cy="128" r="108" fill="url(#discBg)"/>
+  <circle cx="128" cy="128" r="108" fill="url(#glowBg)"/>
+
+  <clipPath id="discClip">
+    <circle cx="128" cy="128" r="108"/>
+  </clipPath>
+
+  <g clip-path="url(#discClip)">
+    <!-- Radiating scry rays -->
+    <g stroke="#7fa8ff" stroke-width="3" stroke-linecap="round" opacity="0.5">
+      <line x1="128" y1="44"  x2="128" y2="64"/>
+      <line x1="128" y1="212" x2="128" y2="192"/>
+      <line x1="58"  y1="74"  x2="72"  y2="88"/>
+      <line x1="198" y1="74"  x2="184" y2="88"/>
+      <line x1="58"  y1="182" x2="72"  y2="168"/>
+      <line x1="198" y1="182" x2="184" y2="168"/>
+    </g>
+
+    <!-- Scrying eye -->
+    <g filter="url(#glow)">
+      <!-- eye almond -->
+      <path d="M 56 128 Q 128 70 200 128 Q 128 186 56 128 Z"
+            fill="#10141d" stroke="#bfe0ff" stroke-width="4"/>
+      <!-- iris -->
+      <circle cx="128" cy="128" r="34" fill="url(#iris)"/>
+      <!-- pupil -->
+      <circle cx="128" cy="128" r="15" fill="#0a0f1a"/>
+      <!-- catchlight -->
+      <circle cx="118" cy="118" r="6" fill="#eaf3ff"/>
+    </g>
+
+    <!-- sparkle -->
+    <g fill="#eaf3ff" opacity="0.9">
+      <path d="M 180 92 l 3 9 l 9 3 l -9 3 l -3 9 l -3 -9 l -9 -3 l 9 -3 z"/>
+    </g>
+  </g>
+</svg>

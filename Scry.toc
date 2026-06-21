@@ -1,0 +1,21 @@
+## Interface: 20505
+## Title: Scry
+## Notes: Taint-safe raid gear checker. Harvests gear/enchant/socket data from your manual inspects - never calls NotifyInspect itself.
+## Notes-deDE: Taint-sicherer Raid-Ausrüstungscheck. Liest Gear/Verzauberung/Sockel aus deinen manuellen Inspects aus - ruft NotifyInspect nie selbst auf.
+## Author: Stroe-Spineshatter
+## Version: 0.1.0
+## SavedVariables: ScryDB
+## X-Flavor: TBC
+## X-Category: Raid Frames & Tools
+## X-License: MIT
+## X-Website: https://github.com/stroexd/Scry
+## X-Curse-Project-ID: 1583549
+## OptionalDeps: TaintLess
+
+embeds.xml
+
+Core.lua
+Checks.lua
+Capture.lua
+Roster.lua
+UI.lua
