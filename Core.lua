@@ -23,6 +23,7 @@ local defaults = {
     -- Persistent per-GUID capture cache, survives reloads. Keyed by player GUID.
     -- [guid] = { name, class, realm, time, slots = {...}, problems = {...} }
     cache = {},
+    whispered = {}, -- [guid] = true; players already notified, so we never double-whisper
   },
 }
 
@@ -42,19 +43,15 @@ function Scry:OnInitialize()
       type = "launcher",
       icon = "Interface\\AddOns\\Scry\\Media\\icon.tga",
       label = ADDON_NAME,
-      OnClick = function(_, button)
-        if button == "RightButton" then
-          self.db.profile.minimap.hide = not self.db.profile.minimap.hide
-          LDBIcon:Refresh(ADDON_NAME, self.db.profile.minimap)
-        else
-          ns.UI:Toggle()
-        end
+      OnClick = function()
+        ns.UI:Toggle()
       end,
       OnTooltipShow = function(tt)
         tt:AddLine(ADDON_NAME)
-        tt:AddLine(deDE and "Linksklick: Fenster | Rechtsklick: Minimap-Icon" or "Left-click: window | Right-click: toggle icon", 0.8, 0.8, 0.8)
+        tt:AddLine(deDE and "Klick: Fenster öffnen/schließen" or "Click: open/close window", 0.8, 0.8, 0.8)
       end,
     })
+    self.db.profile.minimap.hide = false -- icon is always shown
     LDBIcon:Register(ADDON_NAME, broker, self.db.profile.minimap)
   end
 
@@ -87,6 +84,7 @@ function Scry:SlashHandler(input)
   input = (input or ""):lower():gsub("^%s+", ""):gsub("%s+$", "")
   if input == "reset" then
     wipe(self.db.global.cache)
+    wipe(self.db.global.whispered)
     self:Print(deDE and "Cache geleert." or "Cache cleared.")
     ns.UI:Refresh()
   elseif input == "whisper" then

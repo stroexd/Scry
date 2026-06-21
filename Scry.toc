@@ -15,6 +15,7 @@
 embeds.xml
 
 Core.lua
+Theme.lua
 Checks.lua
 Capture.lua
 Roster.lua

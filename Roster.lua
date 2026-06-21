@@ -29,6 +29,9 @@ function Roster:Build()
     if not UnitExists(unit) or not UnitIsPlayer(unit) then
       return
     end
+    if UnitIsUnit(unit, "player") then
+      return -- never list yourself
+    end
     local name = UnitName(unit)
     local _, classFile = UnitClass(unit)
     local guid = UnitGUID(unit)
@@ -56,6 +59,7 @@ function Roster:Build()
       time = when,
       spec = record and record.talents and record.talents.spec,
       record = record,
+      whispered = guid and ns.db.global.whispered[guid] or false,
     }
   end
 
@@ -98,17 +102,31 @@ function Roster:Summary(entries)
   return checked, #entries, flagged
 end
 
--- Whisper each currently-grouped, flagged player the list of their issues.
-function Roster:WhisperFlagged()
+-- Whisper a single flagged player their issue list. No-op if not flagged, already
+-- whispered, or whispering is disabled. Returns true if a message was sent.
+function Roster:Whisper(entry)
   if not ns.db.profile.whisperOnFlag then
-    return
+    return false
   end
-  local entries = self:Build()
+  if not entry or entry.status ~= Roster.FLAGGED or not entry.problems or #entry.problems == 0 then
+    return false
+  end
+  if entry.guid and ns.db.global.whispered[entry.guid] then
+    return false -- already notified; never double-whisper
+  end
+  local prefix = deDE and "Scry: dir fehlt - " or "Scry: you're missing - "
+  SendChatMessage(prefix .. table.concat(entry.problems, ", "), "WHISPER", nil, entry.name)
+  if entry.guid then
+    ns.db.global.whispered[entry.guid] = true
+  end
+  return true
+end
+
+-- Bulk path (slash command): whisper every still-un-whispered flagged player.
+function Roster:WhisperFlagged()
   local sent = 0
-  for _, e in ipairs(entries) do
-    if e.status == Roster.FLAGGED and e.problems and #e.problems > 0 then
-      local prefix = deDE and "Scry: dir fehlt - " or "Scry: you're missing - "
-      SendChatMessage(prefix .. table.concat(e.problems, ", "), "WHISPER", nil, e.name)
+  for _, e in ipairs(self:Build()) do
+    if self:Whisper(e) then
       sent = sent + 1
     end
   end
